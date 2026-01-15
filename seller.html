@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace Vendeur — Marketplace</title>
+<style>
+:root{
+  --bg:#0f1720; --card:#111827; --white:#fff; --accent:#1f9d8a; --radius:12px;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+body{
+  margin:0;
+  padding:20px;
+  background:var(--bg);
+  color:var(--white);
+}
+h2{ text-align:center; margin-bottom:20px; }
+
+.container{
+  max-width:600px;
+  margin:0 auto;
+  background:var(--card);
+  padding:20px;
+  border-radius:var(--radius);
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border:0;
+  border-radius:8px;
+  background:#0b1320;
+  color:var(--white);
+}
+
+.btn{
+  display:inline-block;
+  padding:10px 16px;
+  background:var(--accent);
+  color:#021017;
+  border-radius:10px;
+  font-weight:600;
+  text-decoration:none;
+  cursor:pointer;
+  margin-top:10px;
+  width:100%;
+  text-align:center;
+}
+
+.product-list{
+  margin-top:25px;
+}
+.product{
+  background:#0b1320;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<h2>Espace Vendeur</h2>
+
+<div class="container">
+
+  <h3>Ajouter un produit</h3>
+  <input type="text" id="name" placeholder="Nom du produit">
+  <textarea id="description" placeholder="Description"></textarea>
+  <input type="number" id="price" placeholder="Prix">
+  <input type="text" id="image" placeholder="URL de l'image">
+  <div class="btn" onclick="addProduct()">Ajouter</div>
+
+  <h3 style="margin-top:25px;">Mes produits</h3>
+  <div id="productList" class="product-list"></div>
+
+</div>
+
+<script>
+let products = [];
+
+function addProduct(){
+  const name = document.getElementById('name').value;
+  const description = document.getElementById('description').value;
+  const price = document.getElementById('price').value;
+  const image = document.getElementById('image').value;
+
+  if(name.trim()==='' || price===''){
+    alert('Veuillez remplir au moins le nom et le prix.');
+    return;
+  }
+
+  const product = {name, description, price, image};
+  products.push(product);
+  displayProducts();
+
+  alert("Simulation : ici on enverra les données à l'API PHP.");
+
+  document.getElementById('name').value='';
+  document.getElementById('description').value='';
+  document.getElementById('price').value='';
+  document.getElementById('image').value='';
+}
+
+function displayProducts(){
+  let html='';
+  products.forEach((p,i)=>{
+    html += `
+      <div class="product">
+        <b>${p.name}</b><br>
+        ${p.description}<br>
+        <span>Prix : ${p.price} €</span>
+      </div>
+    `;
+  });
+  document.getElementById('productList').innerHTML = html;
+}
+</script>
+
+</body>
+</html>

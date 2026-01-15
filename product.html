@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produit — Marketplace</title>
+<style>
+:root{
+  --bg:#0f1720; --card:#111827; --white:#fff; --accent:#1f9d8a; --radius:12px;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+body{
+  margin:0;
+  padding:20px;
+  background:var(--bg);
+  color:var(--white);
+}
+.container{
+  max-width:700px;
+  margin:0 auto;
+  background:var(--card);
+  padding:20px;
+  border-radius:var(--radius);
+}
+img{
+  width:100%;
+  max-height:350px;
+  object-fit:cover;
+  border-radius:var(--radius);
+}
+h2{ margin-top:15px; }
+.price{
+  font-size:24px;
+  margin:10px 0;
+  color:var(--accent);
+}
+.btn{
+  display:inline-block;
+  padding:12px;
+  width:100%;
+  margin-top:15px;
+  border-radius:12px;
+  background:var(--accent);
+  color:#021017;
+  text-align:center;
+  text-decoration:none;
+  font-weight:600;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <img id="productImg" src="" alt="Produit">
+  <h2 id="productName">Nom du produit</h2>
+  <div id="productDesc">Description détaillée du produit.</div>
+  <div class="price" id="productPrice">0 €</div>
+
+  <div class="btn" onclick="addToCart()">Ajouter au panier</div>
+
+</div>
+
+<script>
+// Simulation produit — normallement fetch('api/get_product.php?id=...')
+const product = {
+  name: "Produit Exemple",
+  description: "Ce produit est un exemple affiché pour tester la page.",
+  price: "19.99",
+  image: "https://via.placeholder.com/600x350"
+};
+
+document.getElementById('productName').textContent = product.name;
+document.getElementById('productDesc').textContent = product.description;
+document.getElementById('productPrice').textContent = product.price + ' €';
+document.getElementById('productImg').src = product.image;
+
+function addToCart(){
+  alert("Simulation : ici on ajoutera à la table 'cart' via l'API PHP.");
+}
+</script>
+
+</body>
+</html>

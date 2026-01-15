@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketplace — Accueil</title>
+
+<style>
+:root{
+  --bg:#0f1720; 
+  --card:#111827; 
+  --white:#fff; 
+  --accent:#1f9d8a; 
+  --radius:12px;
+  font-family:'Segoe UI',Roboto,Arial,sans-serif;
+}
+body{
+  margin:0; 
+  background:var(--bg); 
+  color:var(--white);
+}
+header{
+  background:var(--card);
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header h1{
+  margin:0;
+  font-size:22px;
+}
+nav a{
+  margin-left:15px;
+  color:var(--white);
+  text-decoration:none;
+}
+.search{
+  margin:20px auto;
+  max-width:600px;
+  display:flex;
+  gap:10px;
+}
+.search input{
+  flex:1;
+  padding:12px;
+  border-radius:10px;
+  border:0;
+  background:#0b1320;
+  color:var(--white);
+}
+.search select{
+  padding:12px;
+  border-radius:10px;
+  border:0;
+  background:#0b1320;
+  color:var(--white);
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+  gap:20px;
+  padding:20px;
+}
+.card{
+  background:var(--card);
+  padding:10px;
+  border-radius:var(--radius);
+  cursor:pointer;
+}
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:10px;
+}
+.card h3{
+  margin:10px 0 5px 0;
+}
+.price{
+  color:var(--accent);
+  font-weight:600;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+  <h1>Marketplace</h1>
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="login.html">Connexion</a>
+    <a href="register.html">Inscription</a>
+    <a href="seller.html">Vendeur</a>
+    <a href="cart.html">Panier</a>
+  </nav>
+</header>
+
+<div class="search">
+  <input type="text" id="search" placeholder="Rechercher un produit...">
+  <select id="category">
+    <option value="all">Toutes catégories</option>
+    <option value="tech">Technologie</option>
+    <option value="fashion">Mode</option>
+    <option value="home">Maison</option>
+  </select>
+</div>
+
+<div class="products" id="productList"></div>
+
+<script>
+// ---- Produits de démonstration ---- //
+const products = [
+  {id:1, name:"Casque Bluetooth", price:29.99, img:"https://via.placeholder.com/300x200"},
+  {id:2, name:"Montre connectée", price:45.50, img:"https://via.placeholder.com/300x200"},
+  {id:3, name:"Sneakers Homme", price:39.99, img:"https://via.placeholder.com/300x200"},
+  {id:4, name:"T-shirt Noir", price:15.00, img:"https://via.placeholder.com/300x200"},
+  {id:5, name:"Chaise Moderne", price:55.00, img:"https://via.placeholder.com/300x200"},
+  {id:6, name:"Lampe Bureau LED", price:20.99, img:"https://via.placeholder.com/300x200"},
+  {id:7, name:"Sac à Dos Étanche", price:25.00, img:"https://via.placeholder.com/300x200"},
+  {id:8, name:"Clavier Gamer", price:30.00, img:"https://via.placeholder.com/300x200"},
+  {id:9, name:"Casquette Unisexe", price:10.00, img:"https://via.placeholder.com/300x200"},
+  {id:10, name:"Écouteurs Filaires", price:8.00, img:"https://via.placeholder.com/300x200"},
+  {id:11, name:"Smartphone Android", price:120.00, img:"https://via.placeholder.com/300x200"},
+  {id:12, name:"Baskets Femme", price:26.00, img:"https://via.placeholder.com/300x200"}
+];
+
+// ---- Affichage ---- //
+function loadProducts(){
+  let html = "";
+  products.forEach(p => {
+    html += `
+      <div class="card" onclick="openProduct(${p.id})">
+        <img src="${p.img}">
+        <h3>${p.name}</h3>
+        <div class="price">${p.price} €</div>
+      </div>
+    `;
+  });
+  document.getElementById("productList").innerHTML = html;
+}
+
+// ---- Redirection vers la page produit ---- //
+function openProduct(id){
+  window.location.href = "product.html?id=" + id;
+}
+
+loadProducts();
+</script>
+
+</body>
+</html>

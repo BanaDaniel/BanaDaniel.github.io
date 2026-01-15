@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panier — Marketplace</title>
+<style>
+:root{
+  --bg:#0f1720; --card:#111827; --white:#fff; --accent:#1f9d8a; --radius:12px;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+body{
+  margin:0;
+  padding:20px;
+  background:var(--bg);
+  color:var(--white);
+}
+.container{
+  max-width:700px;
+  margin:0 auto;
+  background:var(--card);
+  padding:20px;
+  border-radius:var(--radius);
+}
+.item{
+  background:#0b1320;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.item-info{
+  max-width:70%;
+}
+.btn{
+  display:inline-block;
+  padding:12px;
+  width:100%;
+  margin-top:15px;
+  border-radius:12px;
+  background:var(--accent);
+  color:#021017;
+  text-align:center;
+  text-decoration:none;
+  font-weight:600;
+  cursor:pointer;
+}
+.total{
+  font-size:22px;
+  margin-top:20px;
+  color:var(--accent);
+  text-align:right;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Votre panier</h2>
+
+  <div id="cartItems"></div>
+
+  <div class="total" id="total">Total : 0 €</div>
+
+  <div class="btn" onclick="checkout()">Passer la commande</div>
+</div>
+
+<script>
+// Simulation panier — normalement fetch('api/get_cart.php?user_id=...')
+let cart = [
+  {name: "Produit A", price: 10, qty: 1},
+  {name: "Produit B", price: 15, qty: 2},
+];
+
+function displayCart(){
+  let html = "";
+  let total = 0;
+
+  cart.forEach((item, i)=>{
+    const itemTotal = item.price * item.qty;
+    total += itemTotal;
+
+    html += `
+      <div class="item">
+        <div class="item-info">
+          <b>${item.name}</b><br>
+          Prix : ${item.price} €<br>
+          Quantité : ${item.qty}
+        </div>
+        <div>${itemTotal} €</div>
+      </div>
+    `;
+  });
+
+  document.getElementById('cartItems').innerHTML = html;
+  document.getElementById('total').textContent = "Total : " + total + " €";
+}
+
+function checkout(){
+  alert("Simulation : ici on enverra la commande dans 'orders' via l'API PHP.");
+}
+
+displayCart();
+</script>
+
+</body>
+</html>
